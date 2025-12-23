@@ -1,90 +1,176 @@
-# Knowledge Graph Generator
+# Knowledge Graph Generator from Kaggle Datasets
 
-A Streamlit application that extract graph data (entities and relationships) from text input using LangChain and OpenAI's GPT models, and generates interactive graphs.
-![CleanShot 2025-05-28 at 13 11 46](https://github.com/user-attachments/assets/4fef9158-8dd8-432d-bb8a-b53953a82c6c)
+🧠 **AI-Powered Knowledge Graph Generator** that transforms any Kaggle dataset into interactive knowledge graphs using free, open-source AI models!
 
-👉 This repo is part of my project tutorial on Youtube:
-[![](https://img.youtube.com/vi/O-T_6KOXML4/0.jpg)](https://www.youtube.com/watch?v=O-T_6KOXML4)
+![Python](https://img.shields.io/badge/python-v3.8+-blue.svg)
+![Streamlit](https://img.shields.io/badge/streamlit-v1.32+-red.svg)
+![SpaCy](https://img.shields.io/badge/spacy-v3.7+-green.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-## Features
+## 🚀 Features
 
-- Two input methods: text upload (.txt files) or direct text input
-- Interactive knowledge graph visualization
-- Customizable graph display with physics-based layout
-- Entity relationship extraction powered by OpenAI's GPT-4o model
+- **🔄 Kaggle Dataset Integration**: Automatically downloads and processes any Kaggle dataset
+- **🧠 AI-Powered Entity Extraction**: Uses SpaCy NLP for intelligent entity and relationship detection
+- **📊 Interactive Visualizations**: Creates beautiful, interactive knowledge graphs with PyVis
+- **📁 Multi-Format Support**: Handles CSV, TXT, and JSON files seamlessly
+- **💰 100% Free**: No API keys required - runs entirely on open-source models
+- **🖥️ Local Processing**: Everything runs on your machine for privacy and speed
 
-## Installation
+## 🛠️ Tech Stack
+
+- **Frontend**: Streamlit
+- **NLP**: SpaCy with en_core_web_sm model
+- **Visualization**: PyVis (vis.js wrapper)
+- **Data Processing**: Pandas
+- **Dataset Integration**: KaggleHub
+- **Graph Generation**: NetworkX
+
+## 📦 Installation
 
 ### Prerequisites
-
 - Python 3.8 or higher
-- OpenAI API key
+- pip package manager
 
-### Dependencies
+### Setup
 
-The application requires the following Python packages:
+1. **Clone the repository**
+```bash
+git clone https://github.com/Mummadi-shiva-ganesh/research-paper-into-knowledge-grpah.git
+cd research-paper-into-knowledge-grpah
+```
 
-- langchain (>= 0.1.0): Core LLM framework
-- langchain-experimental (>= 0.0.45): Experimental LangChain features
-- langchain-openai (>= 0.1.0): OpenAI integration for LangChain
-- python-dotenv (>= 1.0.0): Environment variable support
-- pyvis (>= 0.3.2): Graph visualization
-- streamlit (>= 1.32.0): Web UI framework
-
-Install all required dependencies using the provided requirements.txt file:
-
+2. **Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-### Setup
+3. **Download SpaCy English model**
+```bash
+python -m spacy download en_core_web_sm
+```
 
-1. Clone this repository:
-   ```bash
-   git clone [repository-url]
-   cd knowledge_graph_app_2
-   ```
+## 🚀 Usage
 
-   Note: Replace `[repository-url]` with the actual URL of this repository.
-
-2. Create a `.env` file in the root directory with your OpenAI API key:
-   ```
-   OPENAI_API_KEY=your_openai_api_key_here
-   ```
-
-## Running the Application
-
-To run the Streamlit app:
+### Running the Application
 
 ```bash
 streamlit run app.py
 ```
 
-This will start the application and open it in your default web browser (typically at http://localhost:8501).
+The application will open in your browser at `http://localhost:8501`
 
-## Usage
+### Using Different Data Sources
 
-1. Choose your input method from the sidebar (Upload txt or Input text)
-2. If uploading a file, select a .txt file from your computer
-3. If using direct input, type or paste your text into the text area
-4. Click the "Generate Knowledge Graph" button
-5. Wait for the graph to be generated (this may take a few moments depending on the length of the text)
-6. Explore the interactive knowledge graph:
-   - Drag nodes to rearrange the graph
-   - Hover over nodes and edges to see additional information
-   - Zoom in/out using the mouse wheel
-   - Filter the graph for specific nodes and edges.
+#### 1. Kaggle Dataset (Recommended)
+- Select "Kaggle Dataset" in the sidebar
+- Enter any Kaggle dataset identifier (e.g., `cdeotte/brain-eeg-spectrograms`)
+- Click "Download & Analyze Dataset"
+- Select a file from the dataset to analyze
+- Generate your knowledge graph!
 
-## How It Works
+#### 2. Upload Text File
+- Select "Upload txt" in the sidebar
+- Upload any .txt file
+- Click "Generate Knowledge Graph"
 
-The application uses LangChain's experimental graph transformers with OpenAI's GPT-4o model to:
-1. Extract entities from the input text
-2. Identify relationships between these entities
-3. Generate a graph structure representing this information
-4. Visualize the graph using PyVis, a Python interface for the vis.js visualization library
+#### 3. Direct Text Input
+- Select "Input text" in the sidebar
+- Type or paste your text
+- Click "Generate Knowledge Graph"
 
-## License
+## 📊 Example Datasets
 
-This project is licensed under the MIT License - a permissive open source license that allows for free use, modification, and distribution of the software.
+The application works great with these types of datasets:
+- Research papers and academic texts
+- News articles and reports
+- Product descriptions and reviews
+- Medical case studies
+- Legal documents
+- Social media data
 
-For more details, see the [MIT License](https://opensource.org/licenses/MIT) documentation.
+**Pre-configured example**: `cdeotte/brain-eeg-spectrograms`
+
+## 🎯 How It Works
+
+1. **Data Ingestion**: Downloads and reads dataset files
+2. **Text Processing**: Extracts meaningful text from various file formats
+3. **Entity Recognition**: Uses SpaCy to identify people, organizations, locations, etc.
+4. **Relationship Extraction**: Finds connections between entities using dependency parsing
+5. **Graph Generation**: Creates an interactive network visualization
+6. **Interactive Display**: Renders the graph with filtering and exploration capabilities
+
+## 🔧 Configuration
+
+### Supported Entity Types
+- PERSON: People and characters
+- ORG: Organizations and companies
+- GPE: Geopolitical entities (countries, cities)
+- PRODUCT: Products and services
+- EVENT: Events and occurrences
+- WORK_OF_ART: Creative works
+- LAW: Legal documents and laws
+- LANGUAGE: Languages
+
+### Graph Customization
+The knowledge graphs feature:
+- Color-coded nodes by entity type
+- Interactive drag-and-drop interface
+- Zoom and pan capabilities
+- Relationship labels on edges
+- Filtering options
+- Physics-based layout
+
+## 📁 Project Structure
+
+```
+├── app.py                           # Main Streamlit application
+├── generate_knowledge_graph_simple.py  # SpaCy-based knowledge graph generator
+├── dataset_handler.py               # Kaggle dataset integration
+├── requirements.txt                 # Python dependencies
+├── README.md                       # Project documentation
+├── .gitignore                      # Git ignore rules
+└── .env                           # Environment variables (optional)
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+
+### Development Setup
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [SpaCy](https://spacy.io/) for excellent NLP capabilities
+- [Streamlit](https://streamlit.io/) for the amazing web framework
+- [PyVis](https://pyvis.readthedocs.io/) for beautiful graph visualizations
+- [Kaggle](https://www.kaggle.com/) for providing amazing datasets
+
+## 📞 Contact
+
+**Mummadi Shiva Ganesh**
+- GitHub: [@Mummadi-shiva-ganesh](https://github.com/Mummadi-shiva-ganesh)
+- LinkedIn: [Connect with me](https://linkedin.com/in/your-profile)
+
+## 🔮 Future Enhancements
+
+- [ ] Support for more file formats (PDF, DOCX, etc.)
+- [ ] Advanced graph analytics and metrics
+- [ ] Export capabilities (PNG, SVG, GraphML)
+- [ ] Batch processing for multiple datasets
+- [ ] Custom entity type definitions
+- [ ] Graph comparison tools
+- [ ] API endpoint for programmatic access
+
+---
+
+⭐ **Star this repository if you found it helpful!**

@@ -1,4 +1,4 @@
-# Core LLM and LangChain packages
+# Core LLM and LangChain packages (optional - for advanced features)
 langchain>=0.1.0
 langchain-experimental>=0.0.45
 langchain-openai>=0.1.0
@@ -11,3 +11,15 @@ pyvis>=0.3.2
 
 # Web UI
 streamlit>=1.32.0
+
+# NLP Processing
+spacy>=3.7.0
+
+# Dataset handling
+kagglehub>=0.3.0
+pandas>=1.3.0
+
+# Additional dependencies
+networkx>=2.8.0
+transformers>=4.35.0
+torch>=1.13.0
